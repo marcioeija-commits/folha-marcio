@@ -14,7 +14,7 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Folha de Ponto</title>
+<title>Folha Márcio</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" href="./icon-192.png">
@@ -22,7 +22,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Folha">
+<meta name="apple-mobile-web-app-title" content="Folha Márcio">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: ferramenta de trabalho offshore, direta, letras grandes, sem enfeite
@@ -4213,7 +4213,7 @@ setTimeout(talvezBoas, 11000);
 
   // ===== OneSignal (notificações) =====
   window.OneSignalDeferred = window.OneSignalDeferred || [];
-  (function(){ var sc=document.createElement("script"); sc.src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js"; sc.defer=true; document.head.appendChild(sc); })();
+  (function(){ var sc=document.createElement("script"); /* Folha Márcio: OneSignal desligado nesta cópia pessoal */ })();
   function cfgL(){ try{ return JSON.parse(localStorage.getItem("folha3:config")||"{}"); }catch(e){ return {}; } }
   window.osSync = function(){ OneSignalDeferred.push(async function(OS){ try{
     var c=cfgL(); if(c.email) await OS.login(String(c.email).trim().toLowerCase());
