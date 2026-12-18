@@ -1,6 +1,6 @@
 // Folha de Ponto - service worker
 // Folha Márcio: OneSignal desligado nesta cópia pessoal
-const CACHE = "folha-marcio-1.0.49-email3";
+const CACHE = "folha-marcio-1.0.49-neon1";
 const BASE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("folha-marcio-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
