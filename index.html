@@ -1225,6 +1225,35 @@ html.fxLeve .logoTop .lgM,html.fxLeve .logoTop .lgH,html.fxLeve #rhEnviar{animat
 .fxSw{display:flex;gap:12px;align-items:flex-start;margin:14px 0 4px;min-height:44px;cursor:pointer}.fxSw input{width:24px;height:24px;margin:2px 0 0;flex:none;accent-color:#22E06B}.fxSw span{display:flex;flex-direction:column;gap:2px}.fxSw b{font-size:16px}.fxSw small{font-size:13px;color:var(--mut)}.snack span{flex:1}
 .snack button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #4FC3FF;background:transparent;color:#4FC3FF;font-weight:800}
 .bkBt{margin-top:8px;min-height:48px;width:100%;border-radius:14px;font-weight:700}
+/* onde eu trabalhei (histórico de unidades, só leitura) */
+#ovOnde{z-index:60}
+#ovOnde .sh.ondeSh{max-width:640px;height:94vh;max-height:94vh;padding:0;display:flex;flex-direction:column;background:radial-gradient(120% 60% at 50% -10%,#123a8a 0%,#071226 55%,#040a17 100%)!important;color:#eaf3ff;border:1px solid rgba(58,139,255,.35);box-shadow:0 -8px 40px rgba(30,107,255,.35)}
+.odTop{padding:14px 16px 10px;border-bottom:1px solid rgba(58,139,255,.25);background:rgba(4,10,23,.55);backdrop-filter:blur(8px)}
+.odTop h2{margin:0;font-size:20px;display:flex;align-items:center;gap:8px;color:#fff;text-shadow:0 0 12px rgba(58,139,255,.8)}
+.odTop h2 span{flex:1}
+.odX{min-width:44px;min-height:44px;border-radius:12px;border:1px solid rgba(58,139,255,.45);background:rgba(30,107,255,.15);color:#cfe3ff;font-size:20px}
+.odSub{margin:2px 0 8px;font-size:13px;color:#9fc0ea}
+.odBusca{width:100%;box-sizing:border-box;min-height:44px;border-radius:12px;border:1px solid rgba(58,139,255,.55);background:rgba(7,18,38,.8);color:#fff;padding:8px 12px;font-size:16px;box-shadow:0 0 0 1px rgba(34,224,107,0) inset}
+.odBusca:focus{outline:none;border-color:#22E06B;box-shadow:0 0 12px rgba(34,224,107,.45)}
+.odAnos{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px}
+.odAnos button{flex:0 0 auto;min-height:36px;padding:4px 14px;border-radius:999px;border:1px solid rgba(58,139,255,.45);background:rgba(30,107,255,.12);color:#cfe3ff;font-weight:700;font-size:14px}
+.odAnos button.on{background:linear-gradient(135deg,#1E6BFF,#22E06B);border-color:transparent;color:#fff;box-shadow:0 0 14px rgba(34,224,107,.5)}
+.odLista{flex:1;overflow-y:auto;padding:6px 14px 24px}
+.odMes{margin:14px 0 4px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.odMes h3{margin:0;font-size:17px;color:#7fb4ff;text-shadow:0 0 10px rgba(30,107,255,.7);letter-spacing:.3px}
+.odRes{font-size:12.5px;color:#9fc0ea;margin:0 0 6px}
+.odRun{border:1px solid rgba(58,139,255,.35);border-radius:14px;padding:10px 12px;margin:8px 0;background:linear-gradient(160deg,rgba(18,40,80,.75),rgba(8,18,38,.85));box-shadow:0 0 12px rgba(30,107,255,.18)}
+.odRun b{display:block;font-size:16px;color:#fff}
+.odRun .odInf{font-size:13.5px;color:#b8d0ec;margin-top:2px}
+.odTag{display:inline-block;font-size:11px;font-weight:800;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:2px;background:rgba(34,224,107,.15);color:#7CF0A8;border:1px solid rgba(34,224,107,.4)}
+.odTag.terra{background:rgba(255,184,0,.12);color:#ffd36b;border-color:rgba(255,184,0,.4)}
+.odTag.viagem{background:rgba(58,139,255,.15);color:#9cc4ff;border-color:rgba(58,139,255,.45)}
+.odDias{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.odDias button{min-width:40px;min-height:36px;padding:2px 6px;border-radius:10px;border:1px solid rgba(58,139,255,.5);background:rgba(30,107,255,.14);color:#eaf3ff;font-weight:700;font-size:14px;line-height:1.05}
+.odDias button small{display:block;font-size:9.5px;font-weight:600;color:#9fc0ea}
+.odDias button:active{background:#1E6BFF;box-shadow:0 0 10px #1E6BFF}
+.odVazio{text-align:center;color:#9fc0ea;margin:40px 10px;font-size:15px}
+.odNota{font-size:12px;color:#7f9cc0;text-align:center;margin:18px 0 0}
 </style>
 </head>
 <body>
@@ -1449,6 +1478,13 @@ html.fxLeve .logoTop .lgM,html.fxLeve .logoTop .lgH,html.fxLeve #rhEnviar{animat
   <div class="eBt"><button type="button" id="ecSalvar" class="ecOp"><b>Salvar</b><small>Marca como enviada e para os lembretes. Não abre o e-mail.</small></button><button type="button" class="pri ecOp" id="ecSim"><b>Enviar por e-mail</b><small>Abre o compartilhar com a folha em Excel.</small></button><button type="button" id="ecNao">Cancelar</button></div>
 </div></div>
 <div class="snack" id="snack" role="status" aria-live="polite" hidden><span id="snTx">Folha salva</span><button type="button" id="snDesf">Desfazer</button></div>
+<div class="ov" id="ovOnde"><div class="sh ondeSh" role="dialog" aria-modal="true" aria-labelledby="odTit">
+  <div class="odTop"><h2 id="odTit"><span>📍 Onde eu trabalhei</span><button type="button" class="odX" id="odFechar" aria-label="Fechar">✕</button></h2>
+  <p class="odSub" id="odSub"></p>
+  <label class="sr-only" for="odBusca">Buscar unidade</label><input type="search" class="odBusca" id="odBusca" placeholder="Buscar unidade (ex.: Sepetiba)" autocomplete="off">
+  <div class="odAnos" id="odAnos"></div></div>
+  <div class="odLista" id="odLista"></div>
+</div></div>
 <div class="ov" id="ovEsc"><div class="sh" role="dialog" aria-modal="true" style="max-width:520px"><div id="escCorpo"></div></div></div>
 <div class="ov" id="ovA"><div class="sh ajSh" role="dialog" aria-modal="true" aria-labelledby="aTit">
   <h2 id="aTit">Ajustes</h2>
@@ -1568,9 +1604,12 @@ html.fxLeve .logoTop .lgM,html.fxLeve .logoTop .lgH,html.fxLeve #rhEnviar{animat
   <p style="text-align:center;margin:10px 0 0"><button type="button" class="lk" id="aIntro">Ver apresentação</button> · <button type="button" class="lk" id="aTut">Ver tutorial</button></p>
   <p class="nota" style="text-align:center">Desenvolvido por Márcio Fonseca Teixeira</p>
   <div class="ccLockW"><button class="ccLock" id="ccLock" type="button" aria-label="Cadeado"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button><small id="ccLockTx"></small></div></section>
+  <section class="ajS" id="aOndeS"><h3 class="ajH">Onde eu trabalhei</h3>
+  <p class="nota">Suas unidades mês a mês, com busca e filtro por ano. Só consulta: não muda nada.</p>
+  <button type="button" class="ajB" id="aOnde">📍 Onde eu trabalhei</button></section>
   <div class="msg" id="aMsg"></div>
   <div class="acts ajActs"><button class="pri" id="aSalvar">Salvar</button><button id="aFechar">Fechar</button></div>
-   <p class="nota" id="verTeste" style="text-align:center;font-size:12px;opacity:.75;margin:10px 0 0">teste neon3</p>
+   <p class="nota" id="verTeste" style="text-align:center;font-size:12px;opacity:.75;margin:10px 0 0">teste onde eu trabalhei</p>
 </div></div>
 
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Apresentação">
@@ -3859,6 +3898,87 @@ $("aRest").onchange = async () => {
   $("aRest").value = "";
 };
 try { aplicaAparencia(); } catch (e) {}
+/* ---------- onde eu trabalhei (só leitura: não grava nada) ---------- */
+const OD_FORA = {folga: 1, folgaemb: 1, ferias: 1, atestado: 1};
+const OD_MES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+let odAno = "todos";
+function odTodos() {
+  const all = {};
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!/^folha3:p-\d{4}-\d{2}-\d{2}$/.test(k)) continue; let v = null; try { v = JSON.parse(localStorage.getItem(k) || "null"); } catch (e) {} if (v && v.dias) Object.entries(v.dias).forEach(([d, r]) => { if (/^\d{4}-\d{2}-\d{2}$/.test(d) && r && r.tipo) all[d] = r; }); } } catch (e) {}
+  try { const cur = chave(); Object.keys(all).forEach(d => { if (perKey(d) === cur && !(dias[d] && dias[d].tipo)) delete all[d]; }); Object.entries(dias || {}).forEach(([d, r]) => { if (r && r.tipo) all[d] = r; }); } catch (e) {}
+  return all;
+}
+function odMeses() {
+  const all = odTodos(), meses = {};
+  const prox = k => { const d = dt(k); d.setDate(d.getDate() + 1); return iso(d); };
+  Object.keys(all).sort().forEach(k => {
+    const r = norm(all[k]) || {}, m = k.slice(0, 7);
+    const M = meses[m] || (meses[m] = {runs: [], n: {}});
+    M.n[r.tipo] = (M.n[r.tipo] || 0) + 1;
+    if (OD_FORA[r.tipo]) return;
+    const us = (r.unidades && r.unidades.length ? r.unidades : [r.unidade]).map(x => String(x || "").trim()).filter(Boolean).join(", ");
+    const nome = us || nomeTipo(r.tipo) || NOME_T[r.tipo] || r.tipo, ch = semAc(nome).replace(/\s+/g, " ");
+    const u = M.runs[M.runs.length - 1];
+    let junta = false;
+    if (u && u.ch === ch) { let q = prox(u.dias[u.dias.length - 1]); junta = true; while (q < k) { if (all[q]) { junta = false; break; } q = prox(q); } }
+    const run = junta ? u : (M.runs.push({nome, ch, dias: [], os: [], tipos: []}), M.runs[M.runs.length - 1]);
+    run.dias.push(k);
+    const os = String(r.os || "").trim(); if (os && !run.os.includes(os)) run.os.push(os);
+    if (!run.tipos.includes(r.tipo)) run.tipos.push(r.tipo);
+  });
+  return meses;
+}
+function odResumo(n) {
+  const g = t => n[t] || 0, s = [], pl = (q, a, b) => q === 1 ? a : b;
+  if (g("embarcado")) s.push(`${g("embarcado")} ${pl(g("embarcado"), "dia", "dias")} embarcado`);
+  if (g("terra")) s.push(`${g("terra")} em terra`);
+  if (g("viagem")) s.push(`${g("viagem")} de viagem`);
+  if (g("plantao")) s.push(`${g("plantao")} de plantão`);
+  if (g("sobreaviso")) s.push(`${g("sobreaviso")} de sobreaviso`);
+  if (g("aso")) s.push(`${g("aso")} de ASO`);
+  const fo = g("folga") + g("folgaemb"); if (fo) s.push(`${fo} ${pl(fo, "folga", "folgas")}`);
+  if (g("ferias")) s.push(`${g("ferias")} de férias`);
+  if (g("atestado")) s.push(`${g("atestado")} de atestado`);
+  return s.join(" · ");
+}
+function odFaixa(ds) { const a = dt(ds[0]), b = dt(ds[ds.length - 1]), fim = `${dd(b.getDate())}/${dd(b.getMonth() + 1)}/${b.getFullYear()}`; return ds.length === 1 ? fim : `${dd(a.getDate())} a ${fim}`; }
+function odRender() {
+  const meses = odMeses(), q = semAc($("odBusca").value.trim()).replace(/\s+/g, " ");
+  const anos = [...new Set(Object.keys(meses).map(m => m.slice(0, 4)))].sort().reverse();
+  if (odAno !== "todos" && !anos.includes(odAno)) odAno = "todos";
+  $("odAnos").innerHTML = [["todos", "Todos"], ...anos.map(a => [a, a])].map(([v, t]) => `<button type="button" data-oa="${v}" class="${v === odAno ? "on" : ""}">${t}</button>`).join("");
+  const SEMC = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+  let html = "", vezes = 0, nd = 0;
+  Object.keys(meses).sort().reverse().forEach(m => {
+    if (odAno !== "todos" && m.slice(0, 4) !== odAno) return;
+    const M = meses[m], runs = q ? M.runs.filter(r => r.ch.includes(q)) : M.runs;
+    if (q && !runs.length) return;
+    vezes += runs.length; runs.forEach(r => nd += r.dias.length);
+    html += `<div class="odMes"><h3>${OD_MES[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}</h3></div>`;
+    if (!q) html += `<p class="odRes">${esc(odResumo(M.n))}</p>`;
+    runs.slice().reverse().forEach(r => {
+      const tp = r.tipos.length === 1 ? r.tipos[0] : "", tag = tp && semAc(nomeTipo(tp) || "") !== r.ch ? `<span class="odTag ${tp}">${esc(nomeTipo(tp) || NOME_T[tp] || tp)}</span>` : "";
+      html += `<div class="odRun"><b>${esc(r.nome)}${tag}</b><div class="odInf">${odFaixa(r.dias)} · ${r.dias.length} ${r.dias.length === 1 ? "dia" : "dias"}${r.os.length ? " · OS " + esc(r.os.join(", ")) : ""}</div>
+      <div class="odDias">${r.dias.map(k => `<button type="button" data-od="${k}" aria-label="Abrir ${ddmm(k)} na aba Dia">${dt(k).getDate()}<small>${SEMC[dt(k).getDay()]}</small></button>`).join("")}</div></div>`;
+    });
+  });
+  $("odSub").textContent = q ? (vezes ? `${vezes} ${vezes === 1 ? "vez" : "vezes"} · ${nd} ${nd === 1 ? "dia" : "dias"} no total` : "") : "Mais novo em cima. Toque num dia para abrir na aba Dia.";
+  $("odLista").innerHTML = html ? html + `<p class="odNota">Folga espontânea, folga de embarque, férias e atestado não entram como unidade.</p>` : `<p class="odVazio">${q ? "Nenhuma unidade encontrada com esse nome." : "Ainda não há dias marcados."}</p>`;
+}
+function odAbre() { odRender(); $("ovOnde").classList.add("on"); $("odLista").scrollTop = 0; }
+const odFecha = () => $("ovOnde").classList.remove("on");
+async function odIr(k) {
+  odFecha(); $("ovA").classList.remove("on");
+  const ini = perKey(k).slice(2);
+  if (iso(inicio) !== ini) { const d = dt(ini); inicio = new Date(d.getFullYear(), d.getMonth(), 20); await abrirPeriodo(); }
+  abrirDia(k);
+}
+$("aOnde").onclick = odAbre;
+$("odFechar").onclick = odFecha;
+$("ovOnde").addEventListener("click", e => { if (e.target === $("ovOnde")) odFecha(); });
+$("odBusca").addEventListener("input", odRender);
+$("odAnos").onclick = e => { const b = e.target.closest("button[data-oa]"); if (!b) return; odAno = b.dataset.oa; odRender(); };
+$("odLista").onclick = e => { const b = e.target.closest("button[data-od]"); if (b) odIr(b.dataset.od); };
 
 /* ---------- minhas folhas (PDF guardado) ---------- */
 function folhaPDF() {
