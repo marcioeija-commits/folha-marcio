@@ -1272,6 +1272,21 @@ body.kpOn #t-dia{padding-bottom:var(--kpH,300px)}
 .odDias button:active{background:#1E6BFF;box-shadow:0 0 10px #1E6BFF}
 .odVazio{text-align:center;color:#9fc0ea;margin:40px 10px;font-size:15px}
 .odNota{font-size:12px;color:#7f9cc0;text-align:center;margin:18px 0 0}
+.odRun{cursor:pointer}
+.odDias button.via{border-style:dashed;border-color:rgba(124,240,168,.7)}
+#ovOnde .sh.ondeSh{position:relative}
+.odMenu{position:absolute;inset:0;z-index:5;background:rgba(2,6,16,.6);display:flex;align-items:flex-end;justify-content:center;border-radius:inherit}
+.odMenu[hidden]{display:none}
+.odMBox{width:100%;box-sizing:border-box;background:linear-gradient(170deg,#0f2a5c,#071226);border-top:1px solid rgba(58,139,255,.6);border-radius:22px 22px 0 0;padding:16px 16px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;box-shadow:0 -10px 30px rgba(30,107,255,.35)}
+.odMBox b{font-size:18px;color:#fff;text-shadow:0 0 10px rgba(58,139,255,.7)}
+.odMBox small{color:#9fc0ea;font-size:13px;margin-bottom:4px}
+.odMBox button{min-height:52px;border-radius:14px;border:1px solid rgba(58,139,255,.55);background:rgba(30,107,255,.16);color:#eaf3ff;font-size:17px;font-weight:700;text-align:left;padding:0 16px}
+.odMBox button:active{background:#1E6BFF}
+.odMBox .odMx{text-align:center;background:transparent;border-color:rgba(159,192,234,.35);color:#9fc0ea;font-weight:600}
+.odVolta{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 150px);z-index:85;display:flex;align-items:stretch;border-radius:999px;background:linear-gradient(135deg,#1E6BFF,#16a058);box-shadow:0 6px 22px rgba(30,107,255,.5);overflow:hidden;max-width:calc(100% - 24px)}
+.odVolta[hidden]{display:none}
+.odVolta button{background:transparent!important;border:0!important;color:#fff!important;font-weight:800;font-size:14.5px;min-height:46px;padding:0 14px;white-space:nowrap}
+.odVolta #odVoltaX{border-left:1px solid rgba(255,255,255,.35)!important;padding:0 14px;font-size:15px}
 </style>
 </head>
 <body>
@@ -1503,7 +1518,10 @@ body.kpOn #t-dia{padding-bottom:var(--kpH,300px)}
   <label class="sr-only" for="odBusca">Buscar unidade</label><input type="search" class="odBusca" id="odBusca" placeholder="Buscar unidade (ex.: Sepetiba)" autocomplete="off">
   <div class="odAnos" id="odAnos"></div></div>
   <div class="odLista" id="odLista"></div>
+  <div class="odMenu" id="odMenu" hidden><div class="odMBox" role="dialog" aria-modal="true" aria-labelledby="odMT"><b id="odMT"></b><small id="odMS"></small>
+  <button type="button" data-op="folha">📄 Ver a folha</button><button type="button" data-op="horas">⏱️ Ver as horas</button><button type="button" data-op="dia">📅 Ver o dia</button><button type="button" data-op="x" class="odMx">Cancelar</button></div></div>
 </div></div>
+<div class="odVolta" id="odVolta" hidden><button type="button" id="odVoltaB">‹ Voltar para Onde eu trabalhei</button><button type="button" id="odVoltaX" aria-label="Esconder">✕</button></div>
 <div class="ov" id="ovEsc"><div class="sh" role="dialog" aria-modal="true" style="max-width:520px"><div id="escCorpo"></div></div></div>
 <div class="ov" id="ovA"><div class="sh ajSh" role="dialog" aria-modal="true" aria-labelledby="aTit">
   <h2 id="aTit">Ajustes</h2>
@@ -1571,7 +1589,8 @@ body.kpOn #t-dia{padding-bottom:var(--kpH,300px)}
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
-<li><b>Versão 1.0.51</b> · Novo: Onde eu trabalhei. Corrigido: teclado de horas.</li>
+<li><b>Versão 1.0.52</b> · Onde eu trabalhei: a lista agora bate com a folha (unidade junto com viagem é reconhecida) e, ao tocar num local ou dia, dá para Ver a folha, Ver as horas ou Ver o dia.</li>
+<li><b>Versão 1.0.51</b> · Novo: Onde eu trabalhei (em Ajustes). Corrigido: teclado de horas abre inteiro, na frente de tudo, e a tela não pula ao fechar.</li>
 <li><b>Versão 1.0.50</b> · Visual novo neon, logo novo e envio pelo seu próprio e-mail. Escolha entre Salvar folha ou Enviar por e-mail, com Desfazer e cópia de segurança. Chave Efeitos leves em Ajustes › Aparência.</li>
 <li><b>Versão 1.0.49</b> · Visual novo em azul, tutorial guiado e folha Excel mais caprichada.</li>
 <li><b>Versão 1.0.48</b> · Deslizar na aba Horas e dia aberto em destaque.</li>
@@ -1630,7 +1649,7 @@ body.kpOn #t-dia{padding-bottom:var(--kpH,300px)}
   <button type="button" class="ajB" id="aOnde">📍 Onde eu trabalhei</button></section>
   <div class="msg" id="aMsg"></div>
   <div class="acts ajActs"><button class="pri" id="aSalvar">Salvar</button><button id="aFechar">Fechar</button></div>
-   <p class="nota" id="verTeste" style="text-align:center;font-size:12px;opacity:.75;margin:10px 0 0">teste 1.0.51</p>
+   <p class="nota" id="verTeste" style="text-align:center;font-size:12px;opacity:.75;margin:10px 0 0">teste 1.0.52</p>
 </div></div>
 
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Apresentação">
@@ -3908,7 +3927,7 @@ $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
 /* ---------- ajustes: aparência, dados, sobre ---------- */
-const VERSAO = "1.0.51", VERSAO_DATA = "18/12/2026";
+const VERSAO = "1.0.52", VERSAO_DATA = "19/12/2026";
 const lsG = (k, d) => { try { return localStorage.getItem("folha3:" + k) ?? d; } catch (e) { return d; } };
 const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e) {} };
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
@@ -3961,7 +3980,17 @@ try { aplicaAparencia(); } catch (e) {}
 /* ---------- onde eu trabalhei (só leitura: não grava nada) ---------- */
 const OD_FORA = {folga: 1, folgaemb: 1, ferias: 1, atestado: 1};
 const OD_MES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
-let odAno = "todos";
+const OD_MARCA = new Set(["folga de embarque", "folga espontanea", "ferias", "atestado", "plantao", "sobreaviso", "reuniao pos embarque", "desembarque", "aso", "periodico"]);
+let odAno = "todos", odPos = 0;
+const odLimpa = t => String(t || "").replace(/\s+/g, " ").trim();
+const odChave = t => semAc(odLimpa(t));
+const odVia = p => { const n = odChave(p); return /^viagem\b/.test(n) || /(^|\s)x(\s|$)/.test(n); };
+/* mesmo texto da coluna "Local de Trabalho" da folha; se vier junto com viagem, separa a unidade */
+function odLocal(txt) {
+  const t = odLimpa(txt), partes = t.split("/").map(odLimpa).filter(Boolean);
+  const via = partes.filter(odVia), uni = partes.filter(p => !odVia(p) && !OD_MARCA.has(odChave(p)));
+  return uni.length ? {nome: uni.join(" / "), viagem: via.length > 0} : {nome: t, viagem: via.length > 0};
+}
 function odTodos() {
   const all = {};
   try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!/^folha3:p-\d{4}-\d{2}-\d{2}$/.test(k)) continue; let v = null; try { v = JSON.parse(localStorage.getItem(k) || "null"); } catch (e) {} if (v && v.dias) Object.entries(v.dias).forEach(([d, r]) => { if (/^\d{4}-\d{2}-\d{2}$/.test(d) && r && r.tipo) all[d] = r; }); } } catch (e) {}
@@ -3970,21 +3999,27 @@ function odTodos() {
 }
 function odMeses() {
   const all = odTodos(), meses = {};
-  const prox = k => { const d = dt(k); d.setDate(d.getDate() + 1); return iso(d); };
-  Object.keys(all).sort().forEach(k => {
-    const r = norm(all[k]) || {}, m = k.slice(0, 7);
+  const mais = (k, n) => { const d = dt(k); d.setDate(d.getDate() + n); return iso(d); };
+  const ks = Object.keys(all).sort(), extra = [];
+  /* dia sem marcação logo depois de um turno que termina no dia seguinte: a folha repete o local do dia anterior */
+  ks.forEach(k => { const r = norm(all[k]), q = mais(k, 1); if (r && !all[q] && perKey(q) === perKey(k) && (r.turnos || []).some(t => t && t.mais1)) extra.push([q, r]); });
+  const linhas = ks.map(k => [k, norm(all[k]), false]).concat(extra.map(([q, r]) => [q, r, true])).sort((a, b) => a[0] < b[0] ? -1 : 1);
+  const tem = new Set(linhas.map(l => l[0]));
+  linhas.forEach(([k, r, herda]) => {
+    if (!r) return; const m = k.slice(0, 7);
     const M = meses[m] || (meses[m] = {runs: [], n: {}});
-    M.n[r.tipo] = (M.n[r.tipo] || 0) + 1;
-    if (OD_FORA[r.tipo]) return;
-    const us = (r.unidades && r.unidades.length ? r.unidades : [r.unidade]).map(x => String(x || "").trim()).filter(Boolean).join(", ");
-    const nome = us || nomeTipo(r.tipo) || NOME_T[r.tipo] || r.tipo, ch = semAc(nome).replace(/\s+/g, " ");
+    if (!herda) M.n[r.tipo] = (M.n[r.tipo] || 0) + 1;
+    if (OD_FORA[r.tipo] && !herda) return;
+    const txt = herda ? (r.unidade || descricao(r)) : descricao(r);
+    if (!odLimpa(txt)) return;
+    const L = odLocal(txt), viagem = !herda && (L.viagem || r.tipo === "viagem"), ch = odChave(L.nome);
     const u = M.runs[M.runs.length - 1];
     let junta = false;
-    if (u && u.ch === ch) { let q = prox(u.dias[u.dias.length - 1]); junta = true; while (q < k) { if (all[q]) { junta = false; break; } q = prox(q); } }
-    const run = junta ? u : (M.runs.push({nome, ch, dias: [], os: [], tipos: []}), M.runs[M.runs.length - 1]);
-    run.dias.push(k);
+    if (u && u.ch === ch) { let q = mais(u.dias[u.dias.length - 1], 1); junta = true; while (q < k) { if (tem.has(q)) { junta = false; break; } q = mais(q, 1); } }
+    const run = junta ? u : (M.runs.push({nome: L.nome, ch, dias: [], via: [], os: [], tipos: []}), M.runs[M.runs.length - 1]);
+    run.dias.push(k); if (viagem) run.via.push(k);
     const os = String(r.os || "").trim(); if (os && !run.os.includes(os)) run.os.push(os);
-    if (!run.tipos.includes(r.tipo)) run.tipos.push(r.tipo);
+    if (!herda && !run.tipos.includes(r.tipo)) run.tipos.push(r.tipo);
   });
   return meses;
 }
@@ -4003,7 +4038,7 @@ function odResumo(n) {
 }
 function odFaixa(ds) { const a = dt(ds[0]), b = dt(ds[ds.length - 1]), fim = `${dd(b.getDate())}/${dd(b.getMonth() + 1)}/${b.getFullYear()}`; return ds.length === 1 ? fim : `${dd(a.getDate())} a ${fim}`; }
 function odRender() {
-  const meses = odMeses(), q = semAc($("odBusca").value.trim()).replace(/\s+/g, " ");
+  const meses = odMeses(), q = odChave($("odBusca").value);
   const anos = [...new Set(Object.keys(meses).map(m => m.slice(0, 4)))].sort().reverse();
   if (odAno !== "todos" && !anos.includes(odAno)) odAno = "todos";
   $("odAnos").innerHTML = [["todos", "Todos"], ...anos.map(a => [a, a])].map(([v, t]) => `<button type="button" data-oa="${v}" class="${v === odAno ? "on" : ""}">${t}</button>`).join("");
@@ -4013,32 +4048,55 @@ function odRender() {
     if (odAno !== "todos" && m.slice(0, 4) !== odAno) return;
     const M = meses[m], runs = q ? M.runs.filter(r => r.ch.includes(q)) : M.runs;
     if (q && !runs.length) return;
+    if (!runs.length && !Object.keys(M.n).length) return;
     vezes += runs.length; runs.forEach(r => nd += r.dias.length);
     html += `<div class="odMes"><h3>${OD_MES[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}</h3></div>`;
     if (!q) html += `<p class="odRes">${esc(odResumo(M.n))}</p>`;
     runs.slice().reverse().forEach(r => {
-      const tp = r.tipos.length === 1 ? r.tipos[0] : "", tag = tp && semAc(nomeTipo(tp) || "") !== r.ch ? `<span class="odTag ${tp}">${esc(nomeTipo(tp) || NOME_T[tp] || tp)}</span>` : "";
-      html += `<div class="odRun"><b>${esc(r.nome)}${tag}</b><div class="odInf">${odFaixa(r.dias)} · ${r.dias.length} ${r.dias.length === 1 ? "dia" : "dias"}${r.os.length ? " · OS " + esc(r.os.join(", ")) : ""}</div>
-      <div class="odDias">${r.dias.map(k => `<button type="button" data-od="${k}" aria-label="Abrir ${ddmm(k)} na aba Dia">${dt(k).getDate()}<small>${SEMC[dt(k).getDay()]}</small></button>`).join("")}</div></div>`;
+      const tags = r.tipos.filter(tp => odChave(nomeTipo(tp) || NOME_T[tp] || tp) !== r.ch).map(tp => `<span class="odTag ${tp}">${esc(nomeTipo(tp) || NOME_T[tp] || tp)}</span>`).join("") + (r.via.length && !r.tipos.includes("viagem") ? `<span class="odTag viagem">com viagem</span>` : "");
+      const nv = r.via.length && r.via.length < r.dias.length ? ` (${r.via.length} de viagem)` : "";
+      html += `<div class="odRun" data-odr="${r.dias[0]}" data-odn="${esc(r.nome)}" data-odq="${r.dias.length}"><b>${esc(r.nome)}${tags}</b><div class="odInf">${odFaixa(r.dias)} · ${r.dias.length} ${r.dias.length === 1 ? "dia" : "dias"}${nv}${r.os.length ? " · OS " + esc(r.os.join(", ")) : ""}</div>
+      <div class="odDias">${r.dias.map(k => { const v = r.via.includes(k); return `<button type="button" data-od="${k}" class="${v ? "via" : ""}" aria-label="${ddmm(k)}${v ? ", viagem" : ""}">${dt(k).getDate()}<small>${v ? "✈ " : ""}${SEMC[dt(k).getDay()]}</small></button>`; }).join("")}</div></div>`;
     });
   });
-  $("odSub").textContent = q ? (vezes ? `${vezes} ${vezes === 1 ? "vez" : "vezes"} · ${nd} ${nd === 1 ? "dia" : "dias"} no total` : "") : "Mais novo em cima. Toque num dia para abrir na aba Dia.";
-  $("odLista").innerHTML = html ? html + `<p class="odNota">Folga espontânea, folga de embarque, férias e atestado não entram como unidade.</p>` : `<p class="odVazio">${q ? "Nenhuma unidade encontrada com esse nome." : "Ainda não há dias marcados."}</p>`;
+  $("odSub").textContent = q ? (vezes ? `${vezes} ${vezes === 1 ? "vez" : "vezes"} · ${nd} ${nd === 1 ? "dia" : "dias"} no total` : "") : "Mais novo em cima. Toque num local ou num dia para ver a folha, as horas ou o dia.";
+  $("odLista").innerHTML = html ? html + `<p class="odNota">O local é o mesmo da coluna "Local de Trabalho" da folha. Folga espontânea, folga de embarque, férias e atestado não entram como unidade. ✈ = dia com viagem.</p>` : `<p class="odVazio">${q ? "Nenhuma unidade encontrada com esse nome." : "Ainda não há dias marcados."}</p>`;
 }
-function odAbre() { odRender(); $("ovOnde").classList.add("on"); $("odLista").scrollTop = 0; }
-const odFecha = () => $("ovOnde").classList.remove("on");
-async function odIr(k) {
-  odFecha(); $("ovA").classList.remove("on");
+function odAbre() { $("odVolta").hidden = true; odMenuFecha(); odRender(); $("ovOnde").classList.add("on"); $("odLista").scrollTop = 0; }
+const odFecha = () => { odMenuFecha(); $("ovOnde").classList.remove("on"); };
+let odSel = null;
+function odMenuAbre(k, nome) {
+  odSel = k; const d = dt(k);
+  $("odMT").textContent = nome || ""; $("odMS").textContent = `${SEM[d.getDay()]} ${ddmm(k)}/${d.getFullYear()} · folha de ${perTxtDe(perKey(k))}`;
+  $("odMenu").hidden = false; setTimeout(() => { const b = $("odMenu").querySelector("[data-op=folha]"); if (b) b.focus({preventScroll: true}); }, 30);
+}
+function odMenuFecha() { const m = $("odMenu"); if (m) m.hidden = true; odSel = null; }
+async function odIr(k, op) {
+  odPos = $("odLista").scrollTop; odMenuFecha();
+  $("ovOnde").classList.remove("on"); $("ovA").classList.remove("on");
   const ini = perKey(k).slice(2);
   if (iso(inicio) !== ini) { const d = dt(ini); inicio = new Date(d.getFullYear(), d.getMonth(), 20); await abrirPeriodo(); }
-  abrirDia(k);
+  if (op === "dia") abrirDia(k);
+  else if (op === "horas") irPara("horas");
+  else { irPara("enviar"); $("verFolha").onclick(); }
+  $("odVolta").hidden = false;
+}
+function odVoltaLista() {
+  $("odVolta").hidden = true; $("ovF").classList.remove("on");
+  $("ovOnde").classList.add("on"); requestAnimationFrame(() => { $("odLista").scrollTop = odPos; });
 }
 $("aOnde").onclick = odAbre;
 $("odFechar").onclick = odFecha;
 $("ovOnde").addEventListener("click", e => { if (e.target === $("ovOnde")) odFecha(); });
 $("odBusca").addEventListener("input", odRender);
 $("odAnos").onclick = e => { const b = e.target.closest("button[data-oa]"); if (!b) return; odAno = b.dataset.oa; odRender(); };
-$("odLista").onclick = e => { const b = e.target.closest("button[data-od]"); if (b) odIr(b.dataset.od); };
+$("odLista").onclick = e => {
+  const b = e.target.closest("button[data-od]"), c = e.target.closest(".odRun"); if (!b && !c) return;
+  odMenuAbre(b ? b.dataset.od : c.dataset.odr, c ? c.dataset.odn : "");
+};
+$("odMenu").onclick = e => { const b = e.target.closest("[data-op]"); if (e.target === $("odMenu") || (b && b.dataset.op === "x")) { odMenuFecha(); return; } if (b && odSel) odIr(odSel, b.dataset.op); };
+$("odVoltaB").onclick = odVoltaLista;
+$("odVoltaX").onclick = () => { $("odVolta").hidden = true; };
 
 /* ---------- minhas folhas (PDF guardado) ---------- */
 function folhaPDF() {
@@ -4578,7 +4636,7 @@ setTimeout(talvezBoas, 11000);
 <div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:linear-gradient(135deg,#ff8a1f,#ff5f3d);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 3px #fff;font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span style="flex:1;min-width:0"><span style="display:block;font-weight:800" id="novaVerT">Nova versão disponível</span><span style="display:none;font-size:13px;font-weight:500;opacity:.95;margin-top:2px;line-height:1.3" id="novaVerN"></span></span><button type="button" id="novaVerB" style="background:#fff;color:#e8590c;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
 <script>
 (function(){
-  var APP_VER="1.0.51"; window.APP_VER=APP_VER;
+  var APP_VER="1.0.52"; window.APP_VER=APP_VER;
   function esconde(sel,off){document.querySelectorAll(sel).forEach(function(e){e.style.display=off?"none":"";});}
   function aplica(c){var r=(c&&c.recursos)||{};
     var ab=false;try{ab=localStorage.getItem("folha3:ccAberto")==="1";}catch(e){} esconde('.nav button[data-tab="horas"]',!r.horas&&!ab); esconde('#verEsp',!r.espelho&&!ab); esconde('#ccCard',!r.contracheque&&!ab);}
